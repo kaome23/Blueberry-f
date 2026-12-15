@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Работа со свойствами CSS — тренажёр</title>
+<style>
+:root{
+ --berry:#51416f;--purple:#78639a;--lav:#e8ddf5;--pale:#f5effb;
+ --green:#cfe4c9;--sage:#8eae89;--mint:#e7f1e2;
+ --ink:#51465f;--muted:#887e94;--white:#fffdfd;--line:#e9e1ef;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;
+ background:radial-gradient(ellipse at 7% 8%,#e9def7 0,transparent 32%),
+ radial-gradient(ellipse at 93% 17%,#e0efdc 0,transparent 30%),
+ linear-gradient(145deg,#fbf8ff,#f2edf8 55%,#f3f8ef)}
+header{text-align:center;padding:28px 16px 14px}
+.eyebrow{font-size:11px;letter-spacing:5px;color:var(--sage);font-weight:bold}
+h1{font-size:clamp(29px,6vw,45px);line-height:1.1;color:var(--berry);margin:12px auto 8px;max-width:800px}
+header p{color:var(--muted);margin:0}
+.wrap{max-width:980px;margin:auto;padding:10px 16px 45px}
+nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px 0 22px}
+nav button,.btn{border:0;border-radius:15px;padding:12px 17px;background:#fff;color:var(--berry);font-weight:bold;cursor:pointer;box-shadow:0 5px 18px #57466f17;transition:.2s}
+nav button:hover,.btn:hover{transform:translateY(-2px)}
+nav button.active{background:var(--lav);outline:2px solid #d7c8e9}
+.panel{background:#ffffffdf;border:1px solid white;border-radius:25px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 35px #57466f12;margin-bottom:18px}
+h2{font-size:25px;margin:0 0 13px;color:var(--berry)}
+h3{margin:15px 0 7px;color:var(--purple)}
+p{line-height:1.65}.muted{color:var(--muted)}
+.hidden{display:none}
+.pill{display:inline-block;padding:6px 11px;border-radius:30px;background:#edf4e9;color:#658363;font-size:11px;font-weight:bold;letter-spacing:1px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:18px 0}
+.card{border-radius:20px;padding:17px;min-height:135px}
+.card:nth-child(4n+1){background:#eee5f7}.card:nth-child(4n+2){background:#e5efdf}.card:nth-child(4n+3){background:#f2eaf8}.card:nth-child(4n){background:#eaf3e8}
+.symbol{font-size:25px;color:var(--purple)}
+.card h3{margin:8px 0 5px}.card p{font-size:14px;margin:0}
+.example{padding:14px 16px;background:#f4eff9;border-left:4px solid #b8a5d1;border-radius:12px;margin:14px 0}
+.code{background:#342d43;color:#eee6fa;border-radius:15px;padding:15px;overflow-x:auto;font:13px/1.65 Consolas,monospace;white-space:pre-wrap}
+.demo-area{background:#f1ebf8;border-radius:20px;padding:22px;text-align:center;margin:15px 0}
+.demo-shape{width:68px;height:68px;background:#79649b;border-radius:16px;margin:18px auto;animation:berryGlow 2.5s ease-in-out infinite alternate}
+@keyframes berryGlow{0%{transform:scale(.85) rotate(-8deg);border-radius:16px;background:#79649b}100%{transform:scale(1.12) rotate(8deg);border-radius:50%;background:#9ab98e}}
+.demo-leaf{display:inline-block;width:16px;height:27px;background:#91b18a;border-radius:100% 0 100% 0;transform:rotate(35deg);animation:leaf 2s ease-in-out infinite alternate}
+@keyframes leaf{to{transform:rotate(70deg) translateY(-5px)}}
+.task{background:#fcfaff;border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0}
+.option{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1px solid #e8e0ef;border-radius:12px;background:white;color:var(--ink);cursor:pointer;font-size:15px}
+.option:hover{background:#f4eff9}.option.chosen{border:2px solid #a995c5;background:#f2edf8}
+.feedback{font-weight:bold;min-height:22px;margin-top:9px}.good{color:#56815d}.bad{color:#ae5d79}
+.btn{background:var(--lav);margin-top:10px}.btn.green{background:var(--green)}.btn.purple{background:#d9cbe9}
+.progress{height:9px;background:#ece6f0;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a998c5,#76608f,#a9c89f);transition:.3s}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;border-radius:12px;overflow:hidden}
+td,th{padding:11px;border-bottom:1px solid #eee8f1;text-align:left}th{background:#eee7f6}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:16px}
+@media(max-width:520px){nav button{flex:1 1 40%;font-size:13px}.panel{border-radius:20px}td,th{font-size:13px;padding:8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">PURPLE BERRY · CSS STUDY CLUB</div>
+ <h1>Работа со свойствами CSS</h1>
+ <p>Интерактивный тренажёр по информатике</p>
+</header>
+<div class="wrap">
+<nav>
+ <button class="active" onclick="show('home',this)">Главная</button>
+ <button onclick="show('theory',this)">Теория</button>
+ <button onclick="show('practice',this)">Практика</button>
+ <button onclick="show('test',this)">Тест</button>
+</nav>
+
+<section id="home" class="panel">
+ <span class="pill">МАЛЕНЬКАЯ CSS-МАСТЕРСКАЯ</span>
+ <h2>Добро пожаловать!</h2>
+ <p>Сегодня разбираемся со свойствами CSS — инструментами, с помощью которых веб-страницы получают цвет, форму, размеры, отступы и расположение элементов. Изучай примеры, выполняй задания и проверяй себя.</p>
+ <div class="cards">
+  <div class="card"><div class="symbol">◈</div><h3>Цвет и фон</h3><p>Научись менять цвет текста и фона элементов.</p></div>
+  <div class="card"><div class="symbol">▢</div><h3>Размеры и рамки</h3><p>Разберись с шириной, высотой и границами.</p></div>
+  <div class="card"><div class="symbol">↔</div><h3>Отступы</h3><p>Узнай, как управлять расстояниями между элементами.</p></div>
+  <div class="card"><div class="symbol">✧</div><h3>Оформление</h3><p>Потренируйся менять шрифты и выравнивание.</p></div>
+ </div>
+ <button class="btn" onclick="show('theory',document.querySelectorAll('nav button')[1])">Начать изучение →</button>
+</section>
+
+<section id="theory" class="panel hidden">
+ <h2>Теория: основные свойства CSS</h2>
+ <p><b>CSS (Cascading Style Sheets)</b> — язык стилей, который отвечает за внешний вид HTML-страницы. С помощью CSS можно задавать цвета, размеры, шрифты, отступы, рамки и расположение элементов.</p>
+ <h3>1. Цвет и фон</h3>
+ <table><tr><th>Свойство</th><th>Назначение</th></tr>
+ <tr><td><code>color</code></td><td>Задаёт цвет текста.</td></tr>
+ <tr><td><code>background-color</code></td><td>Задаёт цвет фона элемента.</td></tr>
+ <tr><td><code>background-image</code></td><td>Добавляет фоновое изображение.</td></tr></table>
+ <div class="code">p {
+  color: purple;
+  background-color: lavender;
+}</div>
+ <h3>2. Размеры и рамки</h3>
+ <table><tr><th>Свойство</th><th>Назначение</th></tr>
+ <tr><td><code>width</code></td><td>Ширина элемента.</td></tr>
+ <tr><td><code>height</code></td><td>Высота элемента.</td></tr>
+ <tr><td><code>border</code></td><td>Рамка вокруг элемента.</td></tr>
+ <tr><td><code>border-radius</code></td><td>Закругляет углы.</td></tr></table>
+ <div class="code">.card {
+  width: 200px;
+  height: 120px;
+  border: 2px solid green;
+  border-radius: 16px;
+}</div>
+ <h3>3. Отступы</h3>
+ <table><tr><th>Свойство</th><th>Назначение</th></tr>
+ <tr><td><code>margin</code></td><td>Внешний отступ — расстояние снаружи элемента.</td></tr>
+ <tr><td><code>padding</code></td><td>Внутренний отступ — расстояние от содержимого до рамки.</td></tr></table>
+ <div class="example"><b>Подсказка:</b> margin — пространство вокруг элемента, padding — пространство внутри элемента.</div>
+ <h3>4. Текст и шрифт</h3>
+ <table><tr><th>Свойство</th><th>Назначение</th></tr>
+ <tr><td><code>font-size</code></td><td>Размер текста.</td></tr>
+ <tr><td><code>font-family</code></td><td>Тип (семейство) шрифта.</td></tr>
+ <tr><td><code>font-weight</code></td><td>Толщина начертания текста.</td></tr>
+ <tr><td><code>text-align</code></td><td>Выравнивание текста.</td></tr>
+ <tr><td><code>text-decoration</code></td><td>Декоративное оформление текста, например подчёркивание.</td></tr></table>
+ <div class="code">h1 {
+  font-size: 32px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}</div>
+ <h3>5. Посмотри, как стили меняют элемент</h3>
+ <div class="demo-area">
+  <b>Мини-демонстрация CSS</b>
+  <div class="demo-shape"></div>
+  <span class="demo-leaf"></span>
+  <p class="muted">Форма, цвет и размер элемента плавно меняются благодаря CSS.</p>
+ </div>
+ <div class="example"><b>Главное:</b> CSS-свойство записывается вместе со значением внутри блока правила. Например: <code>color: purple;</code> — свойство <code>color</code>, значение <code>purple</code>.</div>
+</section>
+
+<section id="practice" class="panel hidden">
+ <h2>Практика</h2>
+ <p>Прочитай вопрос и выбери подходящее CSS-свойство.</p>
+ <div id="practiceTasks"></div>
+ <button class="btn green" onclick="checkPractice()">Проверить ответы</button>
+ <div id="practiceResult" class="feedback"></div>
+</section>
+
+<section id="test" class="panel hidden">
+ <h2>Итоговый тест</h2>
+ <p>Выбери один правильный вариант в каждом вопросе.</p>
+ <div class="progress"><span id="bar"></span></div>
+ <div id="quiz"></div>
+ <button class="btn purple" id="next" onclick="nextQuestion()">Далее →</button>
+ <div id="final" class="hidden"></div>
+</section>
+<footer>CSS study club · Создавай свой стиль</footer>
+</div>
+<script>
+function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+const practice=[
+{q:"Какое свойство меняет цвет текста?",a:["background-color","color","font-size"],c:1},
+{q:"Какое свойство задаёт внутренний отступ элемента?",a:["padding","margin","border"],c:0},
+{q:"Как сделать углы блока закруглёнными?",a:["width","text-align","border-radius"],c:2},
+{q:"Какое свойство отвечает за размер шрифта?",a:["font-family","font-size","font-weight"],c:1},
+{q:"Как задать цвет фона элемента?",a:["background-color","color","height"],c:0}
+];
+function renderPractice(){let root=document.getElementById('practiceTasks');root.innerHTML='';practice.forEach((t,i)=>{let d=document.createElement('div');d.className='task';d.innerHTML=`<b>${i+1}. ${t.q}</b>`+t.a.map((a,j)=>`<label class="option"><input type="radio" name="p${i}" value="${j}"> ${a}</label>`).join('')+`<div id="pf${i}" class="feedback"></div>`;root.appendChild(d)})}
+function checkPractice(){let score=0;practice.forEach((t,i)=>{let v=document.querySelector(`input[name=p${i}]:checked`),f=document.getElementById('pf'+i);if(v&&+v.value===t.c){score++;f.textContent='Правильно!';f.className='feedback good'}else{f.textContent='Правильный ответ: '+t.a[t.c];f.className='feedback bad'}});let r=document.getElementById('practiceResult');r.textContent=`Результат: ${score} из ${practice.length}`;r.className='feedback'}
+const questions=[
+{q:"Для чего используется CSS?",a:["Для оформления внешнего вида веб-страниц","Для хранения файлов","Для создания компьютерных сетей"],c:0},
+{q:"Какое свойство задаёт цвет текста?",a:["background-color","color","border"],c:1},
+{q:"Что делает свойство background-color?",a:["Меняет цвет фона","Меняет размер шрифта","Добавляет ссылку"],c:0},
+{q:"Какое свойство отвечает за ширину элемента?",a:["height","padding","width"],c:2},
+{q:"Чем margin отличается от padding?",a:["Ничем не отличаются","margin — внешний отступ, padding — внутренний","margin задаёт цвет, padding — шрифт"],c:1},
+{q:"Какое свойство выравнивает текст?",a:["text-align","font-weight","border-radius"],c:0},
+{q:"Какое свойство закругляет углы рамки?",a:["font-size","border-radius","background-image"],c:1},
+{q:"Что указывается после двоеточия в CSS-декларации?",a:["Значение свойства","Название HTML-файла","Адрес сайта"],c:0}
+];
+let qi=0,answers=[];
+function drawQuestion(){let q=questions[qi];document.getElementById('bar').style.width=(qi/questions.length*100)+'%';document.getElementById('quiz').innerHTML=`<div class="pill">ВОПРОС ${qi+1} ИЗ ${questions.length}</div><div class="task"><h3>${q.q}</h3>${q.a.map((a,i)=>`<button class="option ${answers[qi]===i?'chosen':''}" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}</div>`;document.getElementById('next').textContent=qi===questions.length-1?'Завершить тест':'Далее →'}
+function choose(i){answers[qi]=i;drawQuestion()}
+function nextQuestion(){if(answers[qi]===undefined){alert('Сначала выбери ответ.');return}if(qi<questions.length-1){qi++;drawQuestion()}else finish()}
+function finish(){let score=answers.filter((a,i)=>a===questions[i].c).length;document.getElementById('quiz').classList.add('hidden');document.getElementById('next').classList.add('hidden');document.getElementById('bar').style.width='100%';let f=document.getElementById('final');f.classList.remove('hidden');let msg=score>=7?'Прекрасно! Ты отлично знаешь свойства CSS.':score>=5?'Хороший результат! Повтори свойства, где ошиблась.':'Не расстраивайся — вернись к теории и попробуй ещё раз.';f.innerHTML=`<div class="task"><h2>Тест завершён!</h2><h3>Твой результат: ${score} из ${questions.length}</h3><p>${msg}</p><button class="btn" onclick="restart()">Пройти ещё раз</button></div>`}
+function restart(){qi=0;answers=[];document.getElementById('quiz').classList.remove('hidden');document.getElementById('next').classList.remove('hidden');document.getElementById('final').classList.add('hidden');drawQuestion()}
+renderPractice();drawQuestion();
+</script>
+</body>
+</html>
